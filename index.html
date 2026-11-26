@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>AI for All · University pitch</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:'Montserrat';font-weight:400;font-display:block;src:url(assets/montserrat-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF,U+2020,U+20A0-20AB,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-weight:400;font-display:block;src:url(assets/montserrat-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Montserrat';font-weight:700;font-display:block;src:url(assets/montserrat-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF,U+2020,U+20A0-20AB,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-weight:700;font-display:block;src:url(assets/montserrat-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Outfit';font-weight:400;font-display:block;src:url(assets/outfit-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF,U+2020,U+20A0-20AB,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Outfit';font-weight:400;font-display:block;src:url(assets/outfit-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Outfit';font-weight:700;font-display:block;src:url(assets/outfit-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF,U+2020,U+20A0-20AB,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Outfit';font-weight:700;font-display:block;src:url(assets/outfit-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+FEFF,U+FFFD}
+html,body{margin:0;padding:0;height:100%;background:#0B0B0B;overflow:hidden}
+#view{position:fixed;left:0;top:0;right:0;bottom:64px;cursor:pointer}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+.slide{display:none;position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;font-family:'Outfit',Arial,sans-serif;color:#000}
+.slide.on{display:block}
+.slide img{display:block}
+.slide h1,.slide h2,.slide h3,.slide p{margin:0}
+.slide a{color:inherit}
+.slide table{border-collapse:collapse}
+.slide th,.slide td{border:1px solid rgba(0,0,0,.15);vertical-align:top}
+.slide th{font-weight:700}
+.vwrap video{display:block;background:#000;cursor:pointer}
+.play{position:absolute;width:120px;height:120px;border-radius:60px;background:rgba(0,0,0,.55);border:2px solid #F3D096;pointer-events:none}
+.play::after{content:"";position:absolute;left:46px;top:34px;border-left:40px solid #F3D096;border-top:26px solid transparent;border-bottom:26px solid transparent}
+#bar{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:12px;background:#0B0B0B;font:14px 'Outfit',Arial,sans-serif;color:#ddd}
+button{font:700 14px 'Montserrat',Arial,sans-serif;color:#fff;background:#1C1C1C;border:1px solid #333;border-radius:20px;min-width:40px;height:40px;padding:0 16px;cursor:pointer}
+button:focus-visible{outline:2px solid #F3D096;outline-offset:2px}
+#go{background:#F3D096;color:#000;border-color:#F3D096}
+#num{min-width:64px;text-align:center}
+body.present #view{bottom:0}
+body.present #bar{display:none}
+body.present.idle #view,body.present.idle video{cursor:none}
+</style>
+</head>
+<body>
+<main id="view"><div id="stage">
+<section class="slide" id="cover" style="background:#000000">
+<img src="assets/cover.jpg" alt="Woman’s face, half photograph and half golden AI face scan" style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;background:linear-gradient(90deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.8) 40%,rgba(0,0,0,0.5) 70%,rgba(0,0,0,0.35) 100%)"></div>
+<h1 style="position:absolute;left:120px;top:270px;width:1600px;font-family:'Montserrat', Arial, sans-serif;font-size:128px;line-height:1.15;color:#FFFFFF;font-weight:700;text-transform:uppercase">AI for All</h1>
+<div style="position:absolute;left:120px;top:160px;width:690px;height:60px;background:#F3D096;border-radius:30px;box-shadow:0 0 36px rgba(232,194,125,0.45),0 10px 90px rgba(232,194,125,0.28)"></div>
+<svg width="690" height="60" viewBox="0 0 690 60" style="position:absolute;left:120px;top:160px;width:690px;height:60px"><defs><linearGradient id="cover-g1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1380" y2="138" spreadMethod="reflect"><stop offset="0" stop-color="#EBC98B"/><stop offset="0.25" stop-color="#F7E2B4"/><stop offset="0.5" stop-color="#D9AE66"/><stop offset="0.75" stop-color="#F7E2B4"/><stop offset="1" stop-color="#EBC98B"/><animate begin="0s" attributeName="x1" from="0" to="2760" dur="14s" repeatCount="indefinite"/><animate begin="0s" attributeName="x2" from="1380" to="4140" dur="14s" repeatCount="indefinite"/></linearGradient></defs><rect width="690" height="60" rx="30" fill="url(#cover-g1)"></rect></svg>
+<div style="position:absolute;left:120px;top:160px;width:690px;height:60px;display:flex;flex-direction:column;justify-content:center;">
+<p style="font-family:'Montserrat', Arial, sans-serif;font-size:24px;line-height:1.25;color:#000000;font-weight:700;text-transform:uppercase;text-align:center">A proposal to L’Oréal leadership</p>
+</div>
+<div style="position:absolute;left:120px;top:468px;width:140px;height:6px;background:linear-gradient(90deg,#A98245,#F3D096);box-shadow:0 0 24px rgba(232,194,125,0.6)"></div>
+<p style="position:absolute;left:120px;top:512px;width:1500px;font-family:'Outfit', Arial, sans-serif;font-size:40px;line-height:1.25;color:#D4D4D4;font-weight:400">Beauty for each, built with everyone.</p>
+<p style="position:absolute;left:120px;top:590px;width:1500px;font-family:'Outfit', Arial, sans-serif;font-size:28px;line-height:1.25;color:#F3D096;font-weight:400">Inclusive, accessible and ethical AI across the L’Oréal Groupe</p>
+<p style="position:absolute;left:120px;top:710px;width:620px;font-family:'Outfit', Arial, sans-serif;font-size:26px;line-height:1.25;color:#FFFFFF;font-weight:400">Viola Lippincott - BSB</p>
+<p style="position:absolute;left:760px;top:710px;width:620px;font-family:'Outfit', Arial, sans-serif;font-size:26px;line-height:1.25;color:#FFFFFF;font-weight:400">Marcos Madero - BSB</p>
+<p style="position:absolute;left:120px;top:762px;width:620px;font-family:'Outfit', Arial, sans-serif;font-size:26px;line-height:1.25;color:#FFFFFF;font-weight:400">Joanna Jalonen - University of Vaasa</p>
+<p style="position:absolute;left:760px;top:762px;width:620px;font-family:'Outfit', Arial, sans-serif;font-size:26px;line-height:1.25;color:#FFFFFF;font-weight:400">Brit Maria Villand - EBS</p>
+<div style="position:absolute;left:1476px;top:168px;width:348px;height:116px;background:#FFFFFF;border-radius:20px"></div>
+<img src="assets/logo.png" alt="L’Oréal Paris logo" width="300" height="84" style="position:absolute;left:1500px;top:184px;width:300px;height:84px;object-fit:cover;border-radius:0px">
+
+<p style="position:absolute;left:120px;top:1000px;width:1500px;font-size:24px;line-height:1.25;color:#BDBDBD">Illustrative concept from a university assignment. Not affiliated with or endorsed by L’Oréal.</p>
+</section>
+<section class="slide" id="opportunity" style="background:#FFFFFF">
+<h2 style="position:absolute;left:120px;top:136px;width:1680px;font-family:'Montserrat', Arial, sans-serif;font-size:54px;line-height:1.15;color:#000000;font-weight:700;text-transform:uppercase">Accessibility is not a niche. It is billions of consumers.</h2>
+<p style="position:absolute;left:120px;top:84px;width:1680px;font-family:'Montserrat', Arial, sans-serif;font-size:24px;line-height:1.25;color:#8A6A2E;font-weight:700;text-transform:uppercase;letter-spacing:4.8px">The   opportunity</p>
+<div style="position:absolute;left:120px;top:370px;width:540px;height:420px;background:#F4F4F4;border-radius:32px"></div>
+<p style="position:absolute;left:164px;top:430px;width:460px;font-family:'Montserrat', Arial, sans-serif;font-size:130px;line-height:1.25;color:#A98245;font-weight:700">1.3B</p>
+<p style="position:absolute;left:164px;top:615px;width:450px;font-family:'Outfit', Arial, sans-serif;font-size:34px;line-height:1.20;color:#222222;font-weight:400">people have a significant disability</p>
+<div style="position:absolute;left:690px;top:370px;width:540px;height:420px;background:#F4F4F4;border-radius:32px"></div>
+<p style="position:absolute;left:734px;top:430px;width:460px;font-family:'Montserrat', Arial, sans-serif;font-size:130px;line-height:1.25;color:#A98245;font-weight:700">2.2B</p>
+<p style="position:absolute;left:734px;top:615px;width:450px;font-family:'Outfit', Arial, sans-serif;font-size:34px;line-height:1.20;color:#222222;font-weight:400">people have a vision impairment</p>
+<div style="position:absolute;left:1260px;top:370px;width:540px;height:420px;background:#000000;border-radius:32px;box-shadow:0 24px 60px rgba(0,0,0,0.28),0 6px 18px rgba(0,0,0,0.18)"></div>
+<svg width="540" height="420" viewBox="0 0 540 420" style="position:absolute;left:1260px;top:370px;width:540px;height:420px"><defs><linearGradient id="opportunity-k1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="621" y2="217" spreadMethod="reflect"><stop offset="0" stop-color="#000000"/><stop offset="0.14" stop-color="#020201"/><stop offset="0.3" stop-color="#0E0B06"/><stop offset="0.43" stop-color="#221A0D"/><stop offset="0.5" stop-color="#322613"/><stop offset="0.57" stop-color="#261D0E"/><stop offset="0.7" stop-color="#0D0A05"/><stop offset="0.86" stop-color="#020201"/><stop offset="1" stop-color="#000000"/><animate begin="0s" attributeName="x1" from="0" to="1393.66" dur="34s" repeatCount="indefinite"/><animate begin="0s" attributeName="x2" from="621" to="2014.66" dur="34s" repeatCount="indefinite"/></linearGradient><linearGradient id="opportunity-e1" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#D9AE66" stop-opacity="0.28"/><stop offset="0.35" stop-color="#D9AE66" stop-opacity="0.05"/><stop offset="0.75" stop-color="#A98245" stop-opacity="0.03"/><stop offset="1" stop-color="#A98245" stop-opacity="0.18"/></linearGradient></defs><rect width="540" height="420" rx="32" fill="url(#opportunity-k1)"/><rect x="1" y="1" width="538" height="418" rx="31" fill="none" stroke="url(#opportunity-e1)" stroke-width="2"/></svg>
+<p style="position:absolute;left:1304px;top:430px;width:460px;font-family:'Montserrat', Arial, sans-serif;font-size:130px;line-height:1.25;color:#F3D096;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,0.85),0 0 18px rgba(0,0,0,0.7)">$8T</p>
+<p style="position:absolute;left:1304px;top:615px;width:450px;font-family:'Outfit', Arial, sans-serif;font-size:34px;line-height:1.20;color:#FFFFFF;font-weight:400;text-shadow:0 1px 3px rgba(0,0,0,0.85),0 0 18px rgba(0,0,0,0.7)">global spending power of people with disabilities and their families*</p>
+<div style="position:absolute;left:120px;top:878px;width:1680px;height:80px;display:flex;flex-direction:column;justify-content:flex-start">
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.25;color:#555555;font-weight:400">Sources: WHO (2023; 2021); Fashioneyesta via Arbelle (2025).</p>
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.25;color:#555555;font-weight:400">*Estimates vary; others exceed $13T.</p>
+</div>
+<p style="position:absolute;left:120px;top:1004px;width:900px;font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.25;color:#6B6B6B;font-weight:400"></p>
+<p style="position:absolute;left:1700px;top:1004px;width:100px;font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.25;color:#6B6B6B;font-weight:400;text-align:right">2</p>
+<img src="assets/logo.png" alt="L’Oréal Paris logo" width="200" height="56" style="position:absolute;left:1600px;top:60px;width:200px;height:56px;object-fit:cover;border-radius:0px">
+
+</section>
+<section class="slide" id="need" style="background:#FFFFFF">
+<h2 style="position:absolute;left:120px;top:136px;width:1680px;font-family:'Montserrat', Arial, sans-serif;font-size:54px;line-height:1.15;color:#000000;font-weight:700;text-transform:uppercase">The consumer need - Beauty should not depend on ability</h2>
+<p style="position:absolute;left:120px;top:84px;width:1680px;font-family:'Montserrat', Arial, sans-serif;font-size:24px;line-height:1.25;color:#8A6A2E;font-weight:700;text-transform:uppercase;letter-spacing:4.8px">Interest exists. Accessibility remains a barrier.</p>
+<div style="position:absolute;left:120px;top:302px;width:540px;height:270px;background:#F4F4F4;border-radius:32px"></div>
+<p style="position:absolute;left:150px;top:330px;width:480px;font-family:'Montserrat', Arial, sans-serif;font-size:88px;line-height:1.25;color:#A98245;font-weight:700;text-align:center">9/12</p>
+<p style="position:absolute;left:160px;top:456px;width:460px;font-family:'Outfit', Arial, sans-serif;font-size:28px;line-height:1.20;color:#222222;font-weight:400;text-align:center">Use makeup as a means of social connection.</p>
+<div style="position:absolute;left:690px;top:302px;width:540px;height:270px;background:#F4F4F4;border-radius:32px"></div>
+<p style="position:absolute;left:720px;top:330px;width:480px;font-family:'Montserrat', Arial, sans-serif;font-size:88px;line-height:1.25;color:#A98245;font-weight:700;text-align:center">8/12</p>
+<p style="position:absolute;left:730px;top:456px;width:460px;font-family:'Outfit', Arial, sans-serif;font-size:28px;line-height:1.20;color:#222222;font-weight:400;text-align:center">Experience frustration with colour blending.</p>
+<div style="position:absolute;left:1260px;top:302px;width:540px;height:270px;background:#F4F4F4;border-radius:32px"></div>
+<p style="position:absolute;left:1290px;top:330px;width:480px;font-family:'Montserrat', Arial, sans-serif;font-size:88px;line-height:1.25;color:#A98245;font-weight:700;text-align:center">6/12</p>
+<p style="position:absolute;left:1300px;top:456px;width:460px;font-family:'Outfit', Arial, sans-serif;font-size:28px;line-height:1.20;color:#222222;font-weight:400;text-align:center">Feel self-conscious, limiting use or experimentation.</p>
+<div style="position:absolute;left:120px;top:604px;width:1680px;height:200px;background:#000000;border-radius:32px;box-shadow:0 24px 60px rgba(0,0,0,0.28),0 6px 18px rgba(0,0,0,0.18)"></div>
+<svg width="1680" height="200" viewBox="0 0 1680 200" style="position:absolute;left:120px;top:604px;width:1680px;height:200px"><defs><linearGradient id="need-k2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1932" y2="676" spreadMethod="reflect"><stop offset="0" stop-color="#000000"/><stop offset="0.14" stop-color="#020201"/><stop offset="0.3" stop-color="#0E0B06"/><stop offset="0.43" stop-color="#221A0D"/><stop offset="0.5" stop-color="#322613"/><stop offset="0.57" stop-color="#261D0E"/><stop offset="0.7" stop-color="#0D0A05"/><stop offset="0.86" stop-color="#020201"/><stop offset="1" stop-color="#000000"/><animate begin="0s" attributeName="x1" from="0" to="4337.06" dur="34s" repeatCount="indefinite"/><animate begin="0s" attributeName="x2" from="1932" to="6269.06" dur="34s" repeatCount="indefinite"/></linearGradient><linearGradient id="need-e2" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#D9AE66" stop-opacity="0.28"/><stop offset="0.35" stop-color="#D9AE66" stop-opacity="0.05"/><stop offset="0.75" stop-color="#A98245" stop-opacity="0.03"/><stop offset="1" stop-color="#A98245" stop-opacity="0.18"/></linearGradient></defs><rect width="1680" height="200" rx="32" fill="url(#need-k2)"/><rect x="1" y="1" width="1678" height="198" rx="31" fill="none" stroke="url(#need-e2)" stroke-width="2"/></svg>
+<div style="position:absolute;left:170px;top:630px;width:1580px;height:150px;display:flex;flex-direction:column;justify-content:center">
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:38px;line-height:1.25;color:#FFFFFF;font-weight:400;font-style:italic;text-shadow:0 1px 3px rgba(0,0,0,0.85),0 0 18px rgba(0,0,0,0.7)">“Just because we are blind, it does not mean we cannot make ourselves feel beautiful.”</p>
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.25;color:#F3D096;font-weight:400;margin-top:16px;text-shadow:0 1px 3px rgba(0,0,0,0.85),0 0 18px rgba(0,0,0,0.7)">Research participant, Li et al. (2022)</p>
+</div>
+<p style="position:absolute;left:120px;top:836px;width:1680px;font-family:'Outfit', Arial, sans-serif;font-size:32px;line-height:1.25;color:#000000;font-weight:400"><b>The opportunity: </b>Leverage AI to enable independent beauty participation across diverse functional capabilities.</p>
+<p style="position:absolute;left:120px;top:956px;width:1680px;font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.25;color:#555555;font-weight:400">Qualitative study: 12 visually impaired makeup users and analysis of 145 YouTube videos.</p>
+<img src="assets/logo.png" alt="L’Oréal Paris logo" width="200" height="56" style="position:absolute;left:1600px;top:60px;width:200px;height:56px;object-fit:cover;border-radius:0px">
+
+</section>
+<section class="slide" id="foundation" style="background:#FFFFFF">
+<h2 style="position:absolute;left:120px;top:136px;width:1680px;font-family:'Montserrat', Arial, sans-serif;font-size:54px;line-height:1.15;color:#000000;font-weight:700;text-transform:uppercase">A strong foundation in assistive beauty tech</h2>
+<p style="position:absolute;left:120px;top:84px;width:1680px;font-family:'Montserrat', Arial, sans-serif;font-size:24px;line-height:1.25;color:#8A6A2E;font-weight:700;text-transform:uppercase;letter-spacing:4.8px">What L’Oréal has today</p>
+<div style="position:absolute;left:120px;top:290px;width:320px;height:270px;background:#F4F4F4;border-radius:32px">
+<img src="assets/hapta.png" alt="Lancôme HAPTA handheld lipstick applicator with hand strap" width="102" height="250" style="object-fit:contain;width:99px;height:227px;transform:translate(221px, -31px);box-sizing:border-box"></div>
+<div style="position:absolute;left:150px;top:324px;width:130px;height:50px;display:flex;flex-direction:column;justify-content:center;background:#F3D096;border-radius:25px">
+<p style="font-family:'Montserrat', Arial, sans-serif;font-size:24px;line-height:1.25;color:#000000;font-weight:700;text-align:center">2023</p>
+</div>
+<p style="position:absolute;left:150px;top:420px;width:270px;font-family:'Outfit', Arial, sans-serif;font-size:40px;line-height:1.15;color:#000000;font-weight:700">Lancôme HAPTA</p>
+<div style="position:absolute;left:460px;top:290px;width:320px;height:270px;background:#F4F4F4;border-radius:32px"></div>
+<div style="position:absolute;left:490px;top:324px;width:130px;height:50px;display:flex;flex-direction:column;justify-content:center;background:#F3D096;border-radius:25px">
+<p style="font-family:'Montserrat', Arial, sans-serif;font-size:24px;line-height:1.25;color:#000000;font-weight:700;text-align:center">2023</p>
+</div>
+<p style="position:absolute;left:490px;top:420px;width:270px;font-family:'Outfit', Arial, sans-serif;font-size:40px;line-height:1.15;color:#000000;font-weight:700">Brow Magic</p>
+<img src="assets/brow-magic.png" alt="L’Oréal Brow Magic applicator and charging base" width="164" height="166" style="position:absolute;left:622px;top:252px;width:164px;height:166px;object-fit:contain">
+<div style="position:absolute;left:800px;top:290px;width:320px;height:270px;background:#000000;border-radius:32px;box-shadow:0 24px 60px rgba(0,0,0,0.28),0 6px 18px rgba(0,0,0,0.18)"></div>
+<svg width="320" height="270" viewBox="0 0 320 270" style="position:absolute;left:800px;top:290px;width:320px;height:270px"><defs><linearGradient id="foundation-k3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="368" y2="129" spreadMethod="reflect"><stop offset="0" stop-color="#000000"/><stop offset="0.14" stop-color="#020201"/><stop offset="0.3" stop-color="#0E0B06"/><stop offset="0.43" stop-color="#221A0D"/><stop offset="0.5" stop-color="#322613"/><stop offset="0.57" stop-color="#261D0E"/><stop offset="0.7" stop-color="#0D0A05"/><stop offset="0.86" stop-color="#020201"/><stop offset="1" stop-color="#000000"/><animate begin="0s" attributeName="x1" from="0" to="826.44" dur="34s" repeatCount="indefinite"/><animate begin="0s" attributeName="x2" from="368" to="1194.44" dur="34s" repeatCount="indefinite"/></linearGradient><linearGradient id="foundation-e3" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#D9AE66" stop-opacity="0.28"/><stop offset="0.35" stop-color="#D9AE66" stop-opacity="0.05"/><stop offset="0.75" stop-color="#A98245" stop-opacity="0.03"/><stop offset="1" stop-color="#A98245" stop-opacity="0.18"/></linearGradient></defs><rect width="320" height="270" rx="32" fill="url(#foundation-k3)"/><rect x="1" y="1" width="318" height="268" rx="31" fill="none" stroke="url(#foundation-e3)" stroke-width="2"/></svg>
+<div style="position:absolute;left:830px;top:324px;width:130px;height:50px;display:flex;flex-direction:column;justify-content:center;background:#F3D096;border-radius:25px">
+<p style="font-family:'Montserrat', Arial, sans-serif;font-size:24px;line-height:1.25;color:#000000;font-weight:700;text-align:center">2024</p>
+</div>
+<p style="position:absolute;left:830px;top:420px;width:270px;font-family:'Outfit', Arial, sans-serif;font-size:40px;line-height:1.15;color:#FFFFFF;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,0.85),0 0 18px rgba(0,0,0,0.7)">Beauty Genius</p>
+<img src="assets/beauty-genius.png" alt="Phone showing a chat assistant asking how you like to be guided" width="108" height="214" style="position:absolute;left:990px;top:210px;width:108px;height:214px;object-fit:contain">
+<div style="position:absolute;left:830px;top:486px;width:150px;height:48px;display:flex;flex-direction:column;justify-content:center;border:2px solid #F3D096;border-radius:24px">
+<p style="font-family:'Montserrat', Arial, sans-serif;font-size:24px;line-height:1.25;color:#F3D096;font-weight:700;text-align:center">Gen AI</p>
+</div>
+<div style="position:absolute;left:1140px;top:290px;width:320px;height:270px;background:#F4F4F4;border-radius:32px"></div>
+<div style="position:absolute;left:1170px;top:324px;width:130px;height:50px;display:flex;flex-direction:column;justify-content:center;background:#F3D096;border-radius:25px">
+<p style="font-family:'Montserrat', Arial, sans-serif;font-size:24px;line-height:1.25;color:#000000;font-weight:700;text-align:center">2025</p>
+</div>
+<p style="position:absolute;left:1170px;top:420px;width:270px;font-family:'Outfit', Arial, sans-serif;font-size:40px;line-height:1.15;color:#000000;font-weight:700">L’Oréal SYNC</p>
+<img src="assets/loreal-sync.png" alt="L’Oréal SYNC assistive makeup case with mirror and tool holders" width="190" height="178" style="position:absolute;left:1286px;top:245px;width:190px;height:178px;object-fit:contain">
+<div style="position:absolute;left:1480px;top:290px;width:320px;height:270px;background:#F4F4F4;border-radius:32px"></div>
+<div style="position:absolute;left:1510px;top:324px;width:130px;height:50px;display:flex;flex-direction:column;justify-content:center;background:#F3D096;border-radius:25px">
+<p style="font-family:'Montserrat', Arial, sans-serif;font-size:24px;line-height:1.25;color:#000000;font-weight:700;text-align:center">2025</p>
+</div>
+<p style="position:absolute;left:1510px;top:420px;width:270px;font-family:'Outfit', Arial, sans-serif;font-size:40px;line-height:1.15;color:#000000;font-weight:700">My Aura</p>
+<img src="assets/my-aura.png" alt="L’Oréal My Aura touchless fragrance device" width="136" height="187" style="position:absolute;left:1649px;top:238px;width:136px;height:187px;object-fit:contain">
+<div style="position:absolute;left:120px;top:610px;width:1680px;height:300px;background:#FFFFFF;border:2px solid #A98245;border-radius:32px"></div>
+<p style="position:absolute;left:180px;top:660px;width:1560px;font-family:'Montserrat', Arial, sans-serif;font-size:40px;line-height:1.25;color:#8A6A2E;font-weight:700">A longstanding commitment to disability inclusion</p>
+<p style="position:absolute;left:180px;top:750px;width:1500px;font-family:'Outfit', Arial, sans-serif;font-size:32px;line-height:1.25;color:#000000;font-weight:400">Disability inclusion as a strategic DEI pillar · Digital Accessibility Task Force since 2017 · Accessibility embedded into innovation standards and business practices.</p>
+<p style="position:absolute;left:120px;top:940px;width:1400px;font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.25;color:#555555;font-weight:400">Source: L’Oréal DEI Report (2025) · Beauty Genius screen: illustrative mockup by our team.</p>
+<p style="position:absolute;left:120px;top:1004px;width:900px;font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.25;color:#6B6B6B;font-weight:400"></p>
+<p style="position:absolute;left:1700px;top:1004px;width:100px;font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.25;color:#6B6B6B;font-weight:400;text-align:right">4</p>
+<img src="assets/logo.png" alt="L’Oréal Paris logo" width="200" height="56" style="position:absolute;left:1600px;top:60px;width:200px;height:56px;object-fit:cover;border-radius:0px">
+
+</section>
+<section class="slide" id="gap" style="background:#FFFFFF">
+<h2 style="position:absolute;left:120px;top:136px;width:1680px;font-family:'Montserrat', Arial, sans-serif;font-size:54px;line-height:1.15;color:#000000;font-weight:700;text-transform:uppercase">Motor access is well served. Sight, memory and the senses are not.</h2>
+<p style="position:absolute;left:120px;top:84px;width:1680px;font-family:'Montserrat', Arial, sans-serif;font-size:24px;line-height:1.25;color:#8A6A2E;font-weight:700;text-transform:uppercase;letter-spacing:4.8px">The gap</p>
+<table style="position:absolute;left:120px;top:304px;width:1680px;font-family:'Outfit', Arial, sans-serif;font-size:28px;color:#000000">
+<tr style="background:#000000"><th style="width:620px;color:#F3D096;padding:23px 28px;text-align:left">Consumer need</th><th style="width:640px;color:#F3D096;padding:23px 28px;text-align:left">L’Oréal today</th><th style="width:420px;color:#F3D096;padding:23px 28px;text-align:left">Coverage</th></tr>
+<tr style="background:#FFFFFF"><td style="color:#000000;padding:23px 28px;text-align:left">Tremor, limited grip or reach</td><td style="color:#000000;padding:23px 28px;text-align:left">HAPTA, SYNC, My Aura</td><td style="color:#1F6B66;padding:23px 28px;text-align:left">Strong</td></tr>
+<tr style="background:#F4F4F4"><td style="color:#000000;padding:23px 28px;text-align:left">Precision and dexterity</td><td style="color:#000000;padding:23px 28px;text-align:left">Brow Magic</td><td style="color:#1F6B66;padding:23px 28px;text-align:left">Partial: brows only</td></tr>
+<tr style="background:#FFFFFF"><td style="color:#000000;padding:23px 28px;text-align:left">Advice and personalization</td><td style="color:#000000;padding:23px 28px;text-align:left">Beauty Genius</td><td style="color:#1F6B66;padding:23px 28px;text-align:left">Strong, but screen-first</td></tr>
+<tr style="background:#F4F4F4"><td style="color:#000000;padding:23px 28px;text-align:left">Blind and low vision</td><td style="color:#000000;padding:23px 28px;text-align:left">No guided application</td><td style="color:#A23B22;padding:23px 28px;text-align:left">Open gap</td></tr>
+<tr style="background:#FFFFFF"><td style="color:#000000;padding:23px 28px;text-align:left">Memory and cognition</td><td style="color:#000000;padding:23px 28px;text-align:left">No routine or package guidance</td><td style="color:#A23B22;padding:23px 28px;text-align:left">Open gap</td></tr>
+<tr style="background:#F4F4F4"><td style="color:#000000;padding:23px 28px;text-align:left">Sensory sensitivity</td><td style="color:#000000;padding:23px 28px;text-align:left">No adaptive textures</td><td style="color:#A23B22;padding:23px 28px;text-align:left">Open gap</td></tr>
+</table>
+<p style="position:absolute;left:120px;top:926px;width:1680px;font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.25;color:#555555;font-weight:400">Coverage ratings are our team’s assessment of public product information.</p>
+<p style="position:absolute;left:120px;top:1004px;width:900px;font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.25;color:#6B6B6B;font-weight:400"></p>
+<p style="position:absolute;left:1700px;top:1004px;width:100px;font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.25;color:#6B6B6B;font-weight:400;text-align:right">5</p>
+<img src="assets/logo.png" alt="L’Oréal Paris logo" width="200" height="56" style="position:absolute;left:1600px;top:60px;width:200px;height:56px;object-fit:cover;border-radius:0px">
+
+</section>
+<section class="slide" id="standard" style="background:#000000">
+<h2 style="position:absolute;left:120px;top:140px;width:1680px;font-family:'Montserrat', Arial, sans-serif;font-size:72px;line-height:1.15;color:#FFFFFF;font-weight:700;text-transform:uppercase">AI for All Standard</h2>
+<p style="position:absolute;left:120px;top:84px;width:1680px;font-family:'Montserrat', Arial, sans-serif;font-size:24px;line-height:1.25;color:#F3D096;font-weight:700;text-transform:uppercase;letter-spacing:4.8px">Introducing the program: AI for All</p>
+<p style="position:absolute;left:120px;top:248px;width:1680px;font-family:'Outfit', Arial, sans-serif;font-size:40px;line-height:1.25;color:#D4D4D4;font-weight:400">No L’Oréal AI product reaches consumers until it passes all three</p>
+<p style="position:absolute;left:120px;top:360px;width:1680px;font-family:'Outfit', Arial, sans-serif;font-size:32px;line-height:1.25;color:#F3D096;font-weight:400">Three questions before every launch. All three must be a “yes”.</p>
+<div style="position:absolute;left:120px;top:444px;width:540px;height:500px;background:#141414;border-radius:32px;border:1px solid #2C2C2C;box-sizing:border-box"></div>
+<p style="position:absolute;left:164px;top:480px;width:450px;font-family:'Montserrat', Arial, sans-serif;font-size:60px;line-height:1.25;color:#A98245;font-weight:700">01</p>
+<p style="position:absolute;left:164px;top:580px;width:460px;font-family:'Outfit', Arial, sans-serif;font-size:34px;line-height:1.25;color:#FFFFFF;font-weight:700">Inclusive by design</p>
+<p style="position:absolute;left:164px;top:650px;width:452px;font-family:'Outfit', Arial, sans-serif;font-size:28px;line-height:1.25;color:#D4D4D4;font-weight:400">Co-designed with disabled consumers from day one.</p>
+<div style="position:absolute;left:150px;top:820px;width:480px;height:96px;background:#F3D096;border-radius:48px;box-shadow:0 0 36px rgba(232,194,125,0.45),0 10px 90px rgba(232,194,125,0.28)"></div>
+<svg width="480" height="96" viewBox="0 0 480 96" style="position:absolute;left:150px;top:820px;width:480px;height:96px"><defs><linearGradient id="standard-g2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="960" y2="96" spreadMethod="reflect"><stop offset="0" stop-color="#EBC98B"/><stop offset="0.25" stop-color="#F7E2B4"/><stop offset="0.5" stop-color="#D9AE66"/><stop offset="0.75" stop-color="#F7E2B4"/><stop offset="1" stop-color="#EBC98B"/><animate begin="0s" attributeName="x1" from="0" to="1920" dur="14s" repeatCount="indefinite"/><animate begin="0s" attributeName="x2" from="960" to="2880" dur="14s" repeatCount="indefinite"/></linearGradient></defs><rect width="480" height="96" rx="48" fill="url(#standard-g2)"></rect></svg>
+<div style="position:absolute;left:150px;top:820px;width:480px;height:96px;display:flex;flex-direction:column;justify-content:center;">
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.25;color:#000000;font-weight:700;text-align:center">Check: can they use it on their own?</p>
+</div>
+<div style="position:absolute;left:690px;top:444px;width:540px;height:500px;background:#141414;border-radius:32px;border:1px solid #2C2C2C;box-sizing:border-box"></div>
+<p style="position:absolute;left:734px;top:480px;width:450px;font-family:'Montserrat', Arial, sans-serif;font-size:60px;line-height:1.25;color:#A98245;font-weight:700">02</p>
+<p style="position:absolute;left:734px;top:580px;width:460px;font-family:'Outfit', Arial, sans-serif;font-size:34px;line-height:1.25;color:#FFFFFF;font-weight:700">Ethical by default</p>
+<p style="position:absolute;left:734px;top:650px;width:452px;font-family:'Outfit', Arial, sans-serif;font-size:28px;line-height:1.25;color:#D4D4D4;font-weight:400">One public policy for every brand: consent, privacy, fairness, human support.</p>
+<div style="position:absolute;left:720px;top:820px;width:480px;height:96px;background:#F3D096;border-radius:48px;box-shadow:0 0 36px rgba(232,194,125,0.45),0 10px 90px rgba(232,194,125,0.28)"></div>
+<svg width="480" height="96" viewBox="0 0 480 96" style="position:absolute;left:720px;top:820px;width:480px;height:96px"><defs><linearGradient id="standard-g3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="960" y2="96" spreadMethod="reflect"><stop offset="0" stop-color="#EBC98B"/><stop offset="0.25" stop-color="#F7E2B4"/><stop offset="0.5" stop-color="#D9AE66"/><stop offset="0.75" stop-color="#F7E2B4"/><stop offset="1" stop-color="#EBC98B"/><animate begin="0s" attributeName="x1" from="0" to="1920" dur="14s" repeatCount="indefinite"/><animate begin="0s" attributeName="x2" from="960" to="2880" dur="14s" repeatCount="indefinite"/></linearGradient></defs><rect width="480" height="96" rx="48" fill="url(#standard-g3)"></rect></svg>
+<div style="position:absolute;left:720px;top:820px;width:480px;height:96px;display:flex;flex-direction:column;justify-content:center;">
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.25;color:#000000;font-weight:700;text-align:center">Check: does it comply?</p>
+</div>
+<div style="position:absolute;left:1260px;top:444px;width:540px;height:500px;background:#141414;border-radius:32px;border:1px solid #2C2C2C;box-sizing:border-box"></div>
+<p style="position:absolute;left:1304px;top:480px;width:450px;font-family:'Montserrat', Arial, sans-serif;font-size:60px;line-height:1.25;color:#A98245;font-weight:700">03</p>
+<p style="position:absolute;left:1304px;top:580px;width:460px;font-family:'Outfit', Arial, sans-serif;font-size:34px;line-height:1.25;color:#FFFFFF;font-weight:700">One connected platform</p>
+<p style="position:absolute;left:1304px;top:650px;width:452px;font-family:'Outfit', Arial, sans-serif;font-size:28px;line-height:1.25;color:#D4D4D4;font-weight:400">Shared building blocks: ModiFace, HAPTA, Perso, Beauty Genius.</p>
+<div style="position:absolute;left:1290px;top:820px;width:480px;height:96px;background:#F3D096;border-radius:48px;box-shadow:0 0 36px rgba(232,194,125,0.45),0 10px 90px rgba(232,194,125,0.28)"></div>
+<svg width="480" height="96" viewBox="0 0 480 96" style="position:absolute;left:1290px;top:820px;width:480px;height:96px"><defs><linearGradient id="standard-g4" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="960" y2="96" spreadMethod="reflect"><stop offset="0" stop-color="#EBC98B"/><stop offset="0.25" stop-color="#F7E2B4"/><stop offset="0.5" stop-color="#D9AE66"/><stop offset="0.75" stop-color="#F7E2B4"/><stop offset="1" stop-color="#EBC98B"/><animate begin="0s" attributeName="x1" from="0" to="1920" dur="14s" repeatCount="indefinite"/><animate begin="0s" attributeName="x2" from="960" to="2880" dur="14s" repeatCount="indefinite"/></linearGradient></defs><rect width="480" height="96" rx="48" fill="url(#standard-g4)"></rect></svg>
+<div style="position:absolute;left:1290px;top:820px;width:480px;height:96px;display:flex;flex-direction:column;justify-content:center;">
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.25;color:#000000;font-weight:700;text-align:center">Check: does it reuse them?</p>
+</div>
+<div style="position:absolute;left:1572px;top:56px;width:228px;height:82px;background:#FFFFFF;border-radius:20px"></div>
+<img src="assets/logo.png" alt="L’Oréal Paris logo" width="180" height="50" style="position:absolute;left:1596px;top:72px;width:180px;height:50px;object-fit:cover;border-radius:0px">
+
+</section>
+<section class="slide" id="promise" style="background:#FFFFFF">
+<h2 style="position:absolute;left:120px;top:120px;width:1680px;font-family:'Montserrat', Arial, sans-serif;font-size:60px;line-height:1.15;color:#000000;font-weight:700;text-transform:uppercase">Our AI PROMISE to consumers</h2>
+<div style="position:absolute;left:120px;top:270px;width:540px;height:320px;background:#F4F4F4;border-radius:32px"></div>
+<div style="position:absolute;left:160px;top:310px;width:56px;height:6px;background:#A98245"></div>
+<p style="position:absolute;left:160px;top:346px;width:470px;font-family:'Outfit', Arial, sans-serif;font-size:34px;line-height:1.25;color:#000000;font-weight:700">You stay in control</p>
+<p style="position:absolute;left:160px;top:416px;width:460px;font-family:'Outfit', Arial, sans-serif;font-size:28px;line-height:1.25;color:#333333;font-weight:400">Clear opt-in. Face and body data is used only for the task you asked for, and you can delete it.</p>
+<div style="position:absolute;left:690px;top:270px;width:540px;height:320px;background:#F4F4F4;border-radius:32px"></div>
+<div style="position:absolute;left:730px;top:310px;width:56px;height:6px;background:#A98245"></div>
+<p style="position:absolute;left:730px;top:346px;width:470px;font-family:'Outfit', Arial, sans-serif;font-size:34px;line-height:1.25;color:#000000;font-weight:700">Private by design</p>
+<p style="position:absolute;left:730px;top:416px;width:460px;font-family:'Outfit', Arial, sans-serif;font-size:28px;line-height:1.25;color:#333333;font-weight:400">Processing happens on the device first. Face scans are never sold or used for advertising.</p>
+<div style="position:absolute;left:1260px;top:270px;width:540px;height:320px;background:#F4F4F4;border-radius:32px"></div>
+<div style="position:absolute;left:1300px;top:310px;width:56px;height:6px;background:#A98245"></div>
+<p style="position:absolute;left:1300px;top:346px;width:470px;font-family:'Outfit', Arial, sans-serif;font-size:34px;line-height:1.25;color:#000000;font-weight:700">Fair for every face</p>
+<p style="position:absolute;left:1300px;top:416px;width:460px;font-family:'Outfit', Arial, sans-serif;font-size:28px;line-height:1.25;color:#333333;font-weight:400">Tested across skin tones, ages, facial differences and disabilities before launch.</p>
+<div style="position:absolute;left:120px;top:620px;width:540px;height:320px;background:#F4F4F4;border-radius:32px"></div>
+<div style="position:absolute;left:160px;top:660px;width:56px;height:6px;background:#A98245"></div>
+<p style="position:absolute;left:160px;top:696px;width:470px;font-family:'Outfit', Arial, sans-serif;font-size:34px;line-height:1.25;color:#000000;font-weight:700">Always explained</p>
+<p style="position:absolute;left:160px;top:766px;width:460px;font-family:'Outfit', Arial, sans-serif;font-size:28px;line-height:1.25;color:#333333;font-weight:400">We tell you when AI is guiding you, and why it suggests a shade or step.</p>
+<div style="position:absolute;left:690px;top:620px;width:540px;height:320px;background:#F4F4F4;border-radius:32px"></div>
+<div style="position:absolute;left:730px;top:660px;width:56px;height:6px;background:#A98245"></div>
+<p style="position:absolute;left:730px;top:696px;width:470px;font-family:'Outfit', Arial, sans-serif;font-size:34px;line-height:1.25;color:#000000;font-weight:700">A human is reachable</p>
+<p style="position:absolute;left:730px;top:766px;width:460px;font-family:'Outfit', Arial, sans-serif;font-size:28px;line-height:1.25;color:#333333;font-weight:400">Every AI feature has a human support path and a non-AI way to get the same result.</p>
+<div style="position:absolute;left:1260px;top:620px;width:540px;height:320px;background:#F4F4F4;border-radius:32px"></div>
+<div style="position:absolute;left:1300px;top:660px;width:56px;height:6px;background:#A98245"></div>
+<p style="position:absolute;left:1300px;top:696px;width:470px;font-family:'Outfit', Arial, sans-serif;font-size:34px;line-height:1.25;color:#000000;font-weight:700">Built with, not for</p>
+<p style="position:absolute;left:1300px;top:766px;width:460px;font-family:'Outfit', Arial, sans-serif;font-size:28px;line-height:1.25;color:#333333;font-weight:400">Disabled consumers co-design and test every AI for All product and are paid for their expertise.</p>
+<p style="position:absolute;left:120px;top:1004px;width:900px;font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.25;color:#6B6B6B;font-weight:400"></p>
+<p style="position:absolute;left:1700px;top:1004px;width:100px;font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.25;color:#6B6B6B;font-weight:400;text-align:right">7</p>
+<img src="assets/logo.png" alt="L’Oréal Paris logo" width="200" height="56" style="position:absolute;left:1600px;top:60px;width:200px;height:56px;object-fit:cover;border-radius:0px">
+
+</section>
+<section class="slide" id="tactile" style="background:#000000">
+<h2 style="position:absolute;left:120px;top:440px;width:820px;font-family:'Montserrat', Arial, sans-serif;font-size:72px;line-height:1.15;color:#FFFFFF;font-weight:700;text-transform:uppercase">TactileVision</h2>
+<img src="assets/brush.png" alt="Woman applying makeup with the TactileVision concept brush" width="900" height="900" style="position:absolute;left:960px;top:90px;width:900px;height:900px;object-fit:cover;border-radius:54px">
+<div style="position:absolute;left:120px;top:84px;width:268px;height:94px;background:#FFFFFF;border-radius:20px"></div>
+<img src="assets/logo.png" alt="L’Oréal Paris logo" width="220" height="62" style="position:absolute;left:144px;top:100px;width:220px;height:62px;object-fit:cover;border-radius:0px">
+<div style="position:absolute;left:120px;top:330px;width:560px;height:60px;background:#F3D096;border-radius:30px;box-shadow:0 0 36px rgba(232,194,125,0.45),0 10px 90px rgba(232,194,125,0.28)"></div>
+<svg width="560" height="60" viewBox="0 0 560 60" style="position:absolute;left:120px;top:330px;width:560px;height:60px"><defs><linearGradient id="tactile-g5" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1120" y2="112" spreadMethod="reflect"><stop offset="0" stop-color="#EBC98B"/><stop offset="0.25" stop-color="#F7E2B4"/><stop offset="0.5" stop-color="#D9AE66"/><stop offset="0.75" stop-color="#F7E2B4"/><stop offset="1" stop-color="#EBC98B"/><animate begin="0s" attributeName="x1" from="0" to="2240" dur="14s" repeatCount="indefinite"/><animate begin="0s" attributeName="x2" from="1120" to="3360" dur="14s" repeatCount="indefinite"/></linearGradient></defs><rect width="560" height="60" rx="30" fill="url(#tactile-g5)"></rect></svg>
+<div style="position:absolute;left:120px;top:330px;width:560px;height:60px;display:flex;flex-direction:column;justify-content:center;">
+<p style="font-family:'Montserrat', Arial, sans-serif;font-size:24px;line-height:1.25;color:#000000;font-weight:700;text-transform:uppercase;text-align:center">New   product      concept</p>
+</div>
+<p style="position:absolute;left:120px;top:590px;width:760px;font-family:'Outfit', Arial, sans-serif;font-size:44px;line-height:1.25;color:#F3D096;font-weight:400">A brush that sees for you, and guides you by touch.</p>
+
+</section>
+<section class="slide" id="barriers" style="background:#FFFFFF">
+<img src="assets/video-poster.jpg" data-video="assets/video.mp4" data-video-sound="on" data-video-start="click" alt="Video still: the concept brush with light rings, applied to a cheek" width="960" height="540" style="position:absolute;object-fit:cover;border-radius:32px;top:261px;left:780px;width:1067px;height:612px;box-sizing:border-box">
+<img src="assets/logo.png" alt="L’Oréal Paris logo" width="579" height="162" style="position:absolute;left:120px;top:120px;width:579px;height:162px;object-fit:cover;border-radius:0px">
+<p style="position:absolute;top:430px;width:660px;font-family:'Montserrat', Arial, sans-serif;font-size:64px;line-height:1.15;color:#000000;font-weight:700;text-transform:uppercase;left:101px">Beauty Without Barriers.</p>
+<div style="position:absolute;left:120px;top:770px;width:140px;height:6px;background:#A98245"></div>
+</section>
+<section class="slide" id="ask" style="background:#000000">
+<h2 style="position:absolute;left:120px;top:150px;width:1380px;font-family:'Montserrat', Arial, sans-serif;font-size:54px;line-height:1.15;color:#FFFFFF;font-weight:700;text-transform:uppercase">Start AI for All with one charter and one pilot.</h2>
+<p style="position:absolute;left:120px;top:84px;width:1680px;font-family:'Montserrat', Arial, sans-serif;font-size:24px;line-height:1.25;color:#F3D096;font-weight:700;text-transform:uppercase;letter-spacing:4.8px">Our ask</p>
+<div style="position:absolute;left:120px;top:400px;width:825px;height:360px;background:#F3D096;border-radius:32px;box-shadow:0 0 36px rgba(232,194,125,0.45),0 10px 90px rgba(232,194,125,0.28)"></div>
+<svg width="825" height="360" viewBox="0 0 825 360" style="position:absolute;left:120px;top:400px;width:825px;height:360px"><defs><linearGradient id="ask-g6" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1650" y2="165" spreadMethod="reflect"><stop offset="0" stop-color="#EBC98B"/><stop offset="0.25" stop-color="#F7E2B4"/><stop offset="0.5" stop-color="#D9AE66"/><stop offset="0.75" stop-color="#F7E2B4"/><stop offset="1" stop-color="#EBC98B"/><animate begin="0s" attributeName="x1" from="0" to="3300" dur="14s" repeatCount="indefinite"/><animate begin="0s" attributeName="x2" from="1650" to="4950" dur="14s" repeatCount="indefinite"/></linearGradient></defs><rect width="825" height="360" rx="32" fill="url(#ask-g6)"></rect></svg>
+<p style="position:absolute;left:168px;top:448px;width:730px;font-family:'Montserrat', Arial, sans-serif;font-size:42px;line-height:1.15;color:#000000;font-weight:700">1 · Adopt the consumer AI for all standard</p>
+<p style="position:absolute;left:168px;top:610px;width:720px;font-family:'Outfit', Arial, sans-serif;font-size:32px;line-height:1.25;color:#222222;font-weight:400">Make the six promises a Groupe-wide standard, with an AI for All council to apply the three questions.</p>
+<div style="position:absolute;left:975px;top:400px;width:825px;height:360px;background:#F4F4F4;border-radius:32px"></div>
+<p style="position:absolute;left:1023px;top:448px;width:730px;font-family:'Montserrat', Arial, sans-serif;font-size:42px;line-height:1.15;color:#000000;font-weight:700">2 · Concept  TactileVision </p>
+<p style="position:absolute;left:1023px;top:610px;width:720px;font-family:'Outfit', Arial, sans-serif;font-size:32px;line-height:1.25;color:#222222;font-weight:400">Shows the potential AI products that can be created for all.</p>
+<p style="position:absolute;left:120px;top:860px;width:1680px;font-family:'Outfit', Arial, sans-serif;font-size:48px;line-height:1.25;color:#F3D096;font-weight:400;font-style:italic">Beauty for each. AI for all.</p>
+<div style="position:absolute;left:1572px;top:56px;width:228px;height:82px;background:#FFFFFF;border-radius:20px"></div>
+<img src="assets/logo.png" alt="L’Oréal Paris logo" width="180" height="50" style="position:absolute;left:1596px;top:72px;width:180px;height:50px;object-fit:cover;border-radius:0px">
+
+</section>
+<section class="slide" id="thanks" style="background:#000000">
+<div style="position:absolute;left:1572px;top:56px;width:228px;height:82px;background:#FFFFFF;border-radius:20px"></div>
+<img src="assets/logo.png" alt="L’Oréal Paris logo" width="180" height="50" style="position:absolute;left:1596px;top:72px;width:180px;height:50px;object-fit:cover;border-radius:0px">
+<h2 style="position:absolute;left:120px;top:290px;width:1680px;font-family:'Montserrat', Arial, sans-serif;font-size:144px;line-height:1.15;color:#FFFFFF;font-weight:700;text-transform:uppercase;text-align:center">Thank you</h2>
+<div style="position:absolute;left:890px;top:500px;width:140px;height:6px;background:linear-gradient(90deg,#A98245,#F3D096);box-shadow:0 0 24px rgba(232,194,125,0.6)"></div>
+<p style="position:absolute;left:120px;top:558px;width:1680px;font-family:'Outfit', Arial, sans-serif;font-size:52px;line-height:1.25;color:#F3D096;font-weight:400;text-align:center">Help us build the foundations of AI for All.</p>
+<div style="position:absolute;left:750px;top:740px;width:420px;height:76px;background:#F3D096;border-radius:38px;box-shadow:0 0 36px rgba(232,194,125,0.45),0 10px 90px rgba(232,194,125,0.28)"></div>
+<svg width="420" height="76" viewBox="0 0 420 76" style="position:absolute;left:750px;top:740px;width:420px;height:76px"><defs><linearGradient id="thanks-g11" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="840" y2="84" spreadMethod="reflect"><stop offset="0" stop-color="#EBC98B"/><stop offset="0.25" stop-color="#F7E2B4"/><stop offset="0.5" stop-color="#D9AE66"/><stop offset="0.75" stop-color="#F7E2B4"/><stop offset="1" stop-color="#EBC98B"/><animate begin="0s" attributeName="x1" from="0" to="1680" dur="14s" repeatCount="indefinite"/><animate begin="0s" attributeName="x2" from="840" to="2520" dur="14s" repeatCount="indefinite"/></linearGradient></defs><rect width="420" height="76" rx="38" fill="url(#thanks-g11)"></rect></svg>
+<div style="position:absolute;left:750px;top:740px;width:420px;height:76px;display:flex;flex-direction:column;justify-content:center">
+<p style="font-family:'Montserrat', Arial, sans-serif;font-size:28px;line-height:1.25;color:#000000;font-weight:700;text-transform:uppercase;text-align:center">Questions?</p>
+</div>
+
+</section>
+<section class="slide" id="references" style="background:#FFFFFF">
+<h2 style="position:absolute;left:120px;top:72px;width:1300px;font-family:'Montserrat', Arial, sans-serif;font-size:64px;line-height:1.15;color:#000000;font-weight:700;text-transform:uppercase">References</h2>
+<div style="position:absolute;left:120px;top:188px;width:1680px;height:852px;display:flex;flex-direction:column;justify-content:space-between">
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.2;color:#222222;font-weight:400">Consumer Technology Association. (2025a). <i>L’Oréal SYNC</i>. CES Innovation Awards. <a href="https://www.ces.tech/ces-innovation-awards/2025/lor%C3%A9al-sync/" target="_blank" rel="noopener">https://www.ces.tech/ces-innovation-awards/2025/lor%C3%A9al-sync/</a></p>
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.2;color:#222222;font-weight:400">Consumer Technology Association. (2025b). <i>My Aura</i>. CES Innovation Awards. <a href="https://www.ces.tech/ces-innovation-awards/2025/my-aura/" target="_blank" rel="noopener">https://www.ces.tech/ces-innovation-awards/2025/my-aura/</a></p>
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.2;color:#222222;font-weight:400">Donovan, R. (2020). <i>Design delight from disability: The global economics of disability (2020 annual report)</i>. The Return on Disability Group. <a href="https://www.rod-group.com/wp-content/uploads/2023/09/2020-Annual-Report-The-Global-Economics-of-Disability-V2-The-Return-on-Disability-Group.pdf" target="_blank" rel="noopener">https://www.rod-group.com/wp-content/uploads/2023/09/2020-Annual-Report-The-Global-Economics-of-Disability-V2-The-Return-on-Disability-Group.pdf</a></p>
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.2;color:#222222;font-weight:400">European Parliament &amp; Council of the European Union. (2019). <i>Directive (EU) 2019/882 on the accessibility requirements for products and services</i>. <a href="https://eur-lex.europa.eu/eli/dir/2019/882/oj" target="_blank" rel="noopener">https://eur-lex.europa.eu/eli/dir/2019/882/oj</a></p>
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.2;color:#222222;font-weight:400">European Parliament &amp; Council of the European Union. (2024). <i>Regulation (EU) 2024/1689 (Artificial Intelligence Act)</i>. <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">https://eur-lex.europa.eu/eli/reg/2024/1689/oj</a></p>
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.2;color:#222222;font-weight:400">Google. (2025). <i>Antigravity</i> [Strategic foresight agent built on an agentic AI platform ]. <a href="https://antigravity.google" target="_blank" rel="noopener">https://antigravity.google</a></p>
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.2;color:#222222;font-weight:400">Google. (2026). <i>Google Flow</i> (November 26 version) [AI-generated video using concept product]. <a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">https://labs.google/fx/tools/flow</a></p>
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.2;color:#222222;font-weight:400">Li, F. M., Spektor, F., Xia, M., Huh, M., Cederberg, P., Gong, Y., Shinohara, K., &amp; Carrington, P. (2022). “It feels like taking a gamble”: Exploring perceptions, practices, and challenges of using makeup and cosmetics for people with visual impairments. <i>Proceedings of the 2022 CHI Conference on Human Factors in Computing Systems</i>, 1–15. <a href="https://doi.org/10.1145/3491102.3517490" target="_blank" rel="noopener">https://doi.org/10.1145/3491102.3517490</a></p>
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.2;color:#222222;font-weight:400">L’Oréal Groupe. (n.d.). <i>Beauty Genius – L’Oréal Paris</i>. <a href="https://www.loreal.com/en/articles/science-and-technology/loreal-paris-beauty-genius/" target="_blank" rel="noopener">https://www.loreal.com/en/articles/science-and-technology/loreal-paris-beauty-genius/</a></p>
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.2;color:#222222;font-weight:400">L’Oréal Groupe. (2023, January 4). <i>L’Oréal unveils two new CES® 2023 innovation award-winning beauty technologies</i>. <a href="https://www.loreal.com/en/press-release/group/ces-2023/" target="_blank" rel="noopener">https://www.loreal.com/en/press-release/group/ces-2023/</a></p>
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.2;color:#222222;font-weight:400">L’Oréal Groupe. (2026) . <i>Promoting diversity, equity &amp; inclusion (2025)</i>. <a href="https://www.loreal.com/en/commitments-and-responsibilities/for-the-people/promoting-diversity-and-inclusion/" target="_blank" rel="noopener">https://www.loreal.com/en/commitments-and-responsibilities/for-the-people/promoting-diversity-and-inclusion/</a></p>
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.2;color:#222222;font-weight:400">Pauletić, V. (2025, June 12). <i>Breaking down barriers: The rise of accessible beauty in a changing market</i>. Arbelle. <a href="https://arbelle.ai/accessible-beauty-and-ar-tech/" target="_blank" rel="noopener">https://arbelle.ai/accessible-beauty-and-ar-tech/</a></p>
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.2;color:#222222;font-weight:400">World Health Organization. (2023, March 7). <i>Disability</i>. <a href="https://www.who.int/news-room/fact-sheets/detail/disability-and-health" target="_blank" rel="noopener">https://www.who.int/news-room/fact-sheets/detail/disability-and-health</a></p>
+<p style="font-family:'Outfit', Arial, sans-serif;font-size:24px;line-height:1.2;color:#222222;font-weight:400">World Health Organization. (2026, February 10). <i>Blindness and vision impairment</i>. <a href="https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment" target="_blank" rel="noopener">https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment</a></p>
+</div>
+<img src="assets/logo.png" alt="L’Oréal Paris logo" width="228" height="64" style="position:absolute;left:1572px;top:72px;width:228px;height:64px;object-fit:cover;border-radius:0px">
+</section>
+</div></main>
+<nav id="bar" aria-label="Slides">
+<button id="prev" aria-label="Previous slide">&#8592;</button>
+<span id="num" aria-live="polite"></span>
+<button id="next" aria-label="Next slide">&#8594;</button>
+<button id="go">Presentar</button>
+</nav>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('.slide')),stage=document.getElementById('stage'),view=document.getElementById('view'),num=document.getElementById('num'),body=document.body,cur=0,idle;
+// Cuadros con video: imagen fija hasta el clic, sonido y loop
+[].slice.call(document.querySelectorAll('img[data-video]')).forEach(function(img){
+  var v=document.createElement('video');
+  v.src=img.dataset.video.replace(/^\//,'');v.poster=img.getAttribute('src');v.loop=true;v.playsInline=true;v.preload='auto';
+  v.muted=img.dataset.videoSound!=='on';v.setAttribute('aria-label',img.alt);v.style.cssText=img.style.cssText;
+  var box=document.createElement('div');box.className='vwrap';
+  var b=document.createElement('span');b.className='play';
+  b.style.left=(parseFloat(img.style.left)+parseFloat(img.style.width)/2-62)+'px';
+  b.style.top=(parseFloat(img.style.top)+parseFloat(img.style.height)/2-62)+'px';
+  box.appendChild(v);box.appendChild(b);img.replaceWith(box);
+  v.addEventListener('click',function(e){e.stopPropagation();toggle(v)});
+  v.addEventListener('play',function(){b.hidden=true});
+  v.addEventListener('pause',function(){b.style.display='';b.hidden=false});
+  v.addEventListener('playing',function(){b.style.display='none'});
+});
+// Brillos: se animan por JavaScript para que se muevan en cualquier navegador
+S.forEach(function(sl){
+  sl.glows=[].slice.call(sl.querySelectorAll('svg animate')).map(function(an){
+    var g=an.parentNode,o={g:g,attr:an.getAttribute('attributeName'),from:parseFloat(an.getAttribute('from')),to:parseFloat(an.getAttribute('to')),dur:parseFloat(an.getAttribute('dur'))*1000,
+      users:[].slice.call(sl.querySelectorAll('[fill="url(#'+g.id+')"]'))};
+    g.removeChild(an);return o});
+});
+var flip=false;
+function tick(t){
+  var L=S[cur].glows;flip=!flip;
+  L.forEach(function(o){o.g.setAttribute(o.attr,(o.from+(o.to-o.from)*((t%o.dur)/o.dur)).toFixed(2))});
+  // fuerza el repintado de las formas que usan el degradado
+  L.forEach(function(o){var u=flip?'url(#'+o.g.id+')':'url("#'+o.g.id+'")';o.users.forEach(function(r){r.setAttribute('fill',u)})});
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+function toggle(v){if(v.paused){var p=v.play();if(p)p.catch(function(){})}else v.pause()}
+function show(n){
+  n=Math.max(0,Math.min(S.length-1,n));
+  S[cur].querySelectorAll('video').forEach(function(v){if(n!==cur){v.pause();v.load()}});
+  S[cur].classList.remove('on');cur=n;S[cur].classList.add('on');
+  num.textContent=(cur+1)+' / '+S.length;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fit(){var w=view.clientWidth,h=view.clientHeight,k=Math.min(w/1920,h/1080);
+  stage.style.transform='translate('+(w-1920*k)/2+'px,'+(h-1080*k)/2+'px) scale('+k+')'}
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
+function setPresent(on){body.classList.toggle('present',on);fit();wake()}
+function present(){
+  var d=document.documentElement,r=d.requestFullscreen||d.webkitRequestFullscreen;
+  setPresent(true);if(r){var p=r.call(d);if(p)p.catch(function(){})}
+}
+function leave(){if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);setPresent(false)}
+function wake(){body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){body.classList.add('idle')},2000)}
+['fullscreenchange','webkitfullscreenchange'].forEach(function(e){document.addEventListener(e,function(){setPresent(!!fsEl())})});
+var swiped=false,x0=null;
+view.addEventListener('click',function(e){if(swiped){swiped=false;return}if(e.target.closest('a'))return;show(cur+1)});
+view.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;swiped=false},{passive:true});
+view.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50){swiped=true;show(cur+(d<0?1:-1));setTimeout(function(){swiped=false},400)}});
+document.getElementById('prev').onclick=function(){show(cur-1)};
+document.getElementById('next').onclick=function(){show(cur+1)};
+document.getElementById('go').onclick=function(){this.blur();present()};
+document.addEventListener('keydown',function(e){
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  var k=e.key;
+  if((k===' '||k==='Enter')&&e.target.closest('button,a'))return;
+  if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(cur+1)}
+  else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(cur-1)}
+  else if(k==='Home')show(0);else if(k==='End')show(S.length-1);
+  else if(k==='f'||k==='F'){body.classList.contains('present')?leave():present()}
+  else if(k==='v'||k==='V'){var v=S[cur].querySelector('video');if(v)toggle(v)}
+  else if(k==='Escape')leave();
+});
+addEventListener('resize',fit);addEventListener('mousemove',wake);
+addEventListener('hashchange',function(){show((parseInt(location.hash.slice(1),10)||1)-1)});
+S[0].classList.add('on');show((parseInt(location.hash.slice(1),10)||1)-1);fit();
+})();
+</script>
+</body>
+</html>
